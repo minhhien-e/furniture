@@ -9,51 +9,23 @@
 .sale-section {
     width: 100%;
     margin-top: 24px;
-    overflow: hidden;
-    background: linear-gradient(180deg, #A40000 0%, #7A0000 100%);
-    border-bottom-left-radius: 50% 24px;
-    border-bottom-right-radius: 50% 24px;
+    background-image: url('/assets/images/sale.png');
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 }
 
-.sale-header {
-    display: flex;
-    align-items: flex-start;
-}
-
-.sale-wing {
-    flex: 1;
-    height: 44px;
-    background-color: #ffffff;
-}
-
-.sale-wing-left {
-    margin-left: -8px;
-    border-bottom-right-radius: 100% 100%;
-    box-shadow: 3px 5px 0 0 var(--secondary-color);
-}
-
-.sale-wing-right {
-    margin-right: -8px;
-    border-bottom-left-radius: 100% 100%;
-    box-shadow: -3px 5px 0 0 var(--secondary-color);
-}
-
-.sale-title-banner {
-    position: relative;
-    z-index: 2;
-    width: clamp(240px, 50%, 1024px);
-    height: 120px;
+.sale-title {
+    height: 112px;
+    padding-top: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(90deg, #C99C45 0%, #E7C981 50%, #C99C45 100%);
-    border-top: 5px solid var(--secondary-color);
-    border-radius: 0 0 32px 32px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    text-align: center;
 }
 
 .sale-body {
-    padding-block: 36px 56px;
+    padding-block: 44px 72px;
 }
 
 .section-subtitle {
@@ -69,19 +41,81 @@
     margin-bottom: 3px;
 }
 
+/* Phần Why + hiệu ứng cắt nền chữ LEGACY */
+.why-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(300px, 38vw, 540px);
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 45%),
+        url('/assets/images/why.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    isolation: isolate;
+}
+
+.why-legacy-mask {
+    width: 100%;
+    background-color: #ffffff;
+    mix-blend-mode: screen;
+    overflow: hidden;
+}
+
+.why-legacy-text {
+    color: #000000;
+    font-weight: 900;
+    font-size: clamp(64px, 20vw, 290px);
+    line-height: 1;
+    margin-top: -0.185em;
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Phần Về chúng tôi */
+.about-section {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.about-decor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-watermark {
+    position: absolute;
+    top: 46%;
+    left: -12px;
+    transform: translateY(-50%);
+    font-size: clamp(64px, 7.5vw, 112px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--secondary-color);
+    opacity: 0.14;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
 /* Tablet */
 @media (max-width: 768px) {
-    .sale-wing {
-        height: 32px;
-    }
-
-    .sale-title-banner {
-        height: 68px;
-        border-radius: 0 0 22px 22px;
+    .sale-title {
+        height: 84px;
+        padding-top: 8px;
     }
 
     .sale-body {
-        padding-block: 28px 44px;
+        padding-block: 28px 56px;
     }
 }
 

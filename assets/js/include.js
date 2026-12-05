@@ -10,6 +10,11 @@ async function loadIncludes(root = document) {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const template = document.createElement('template');
                 template.innerHTML = (await res.text()).trim();
+                const title = el.getAttribute('data-title');
+                if (title) {
+                    const heading = template.content.querySelector('h2');
+                    if (heading) heading.textContent = title;
+                }
                 await loadIncludes(template.content);
                 el.replaceWith(template.content);
             } catch (err) {
