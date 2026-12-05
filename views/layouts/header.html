@@ -1,0 +1,52 @@
+<div class="site-header">
+    <!-- Thanh thông báo trên cùng -->
+    <div class="header-topbar">
+        <div class="page-container">
+            Tinh Hoa Từ Gỗ Kiến Tạo Không Gian Sống Bền Đẹp Theo Thời Gian.
+        </div>
+    </div>
+
+    <!-- Khối sticky: gồm thanh chính + thanh menu -->
+    <div class="header-sticky">
+        <!-- Thanh chính: Logo, Danh mục, Tìm kiếm, Hotline -->
+        <div class="header-main">
+        <div class="page-container header-main-inner">
+            <a href="/views/index.html" class="header-logo" aria-label="Trang chủ Lâm Thành Bình Furniture">
+                <img src="/assets/images/logo.png" alt="Lâm Thành Bình Furniture" class="header-logo-img" />
+            </a>
+
+            <button type="button" class="header-category-btn">
+                <img src="/assets/images/icons/category_search.svg" alt="" class="w-5 h-5 shrink-0" />
+                <span>DANH MỤC SẢN PHẨM</span>
+            </button>
+
+            <form class="header-search" role="search">
+                <input type="text" class="header-search-input" placeholder="Bạn cần tìm gì ..."
+                    aria-label="Tìm kiếm sản phẩm" />
+                <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+                    <img src="/assets/images/icons/search.svg" alt="" class="w-5 h-5" />
+                </button>
+            </form>
+
+            <a href="tel:0829598539" class="header-hotline">
+                <span class="header-hotline-icon" aria-hidden="true">
+                    <span class="header-hotline-svg"></span>
+                </span>
+                <span class="header-hotline-text">
+                    <span class="header-hotline-label">Hotline</span>
+                    <span class="header-hotline-number">0829 598 539</span>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Thanh menu điều hướng -->
+    <nav class="header-nav" aria-label="Điều hướng chính">
+        <div class="page-container">
+            <ul class="header-nav-list">
+                <li data-include="./layouts/nav_items.html"></li>
+            </ul>
+        </div>
+    </nav>
+    </div>
+</div>

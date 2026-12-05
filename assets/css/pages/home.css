@@ -1,0 +1,98 @@
+@import "../components/category.css";
+@import "../components/product.css";
+
+.home-categories-container {
+    background-color: color-mix(in srgb, var(--secondary-color) 30%, transparent);
+    padding-block: 28px;
+}
+
+.sale-section {
+    width: 100%;
+    margin-top: 24px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #A40000 0%, #7A0000 100%);
+    border-bottom-left-radius: 50% 24px;
+    border-bottom-right-radius: 50% 24px;
+}
+
+.sale-header {
+    display: flex;
+    align-items: flex-start;
+}
+
+.sale-wing {
+    flex: 1;
+    height: 44px;
+    background-color: #ffffff;
+}
+
+.sale-wing-left {
+    margin-left: -8px;
+    border-bottom-right-radius: 100% 100%;
+    box-shadow: 3px 5px 0 0 var(--secondary-color);
+}
+
+.sale-wing-right {
+    margin-right: -8px;
+    border-bottom-left-radius: 100% 100%;
+    box-shadow: -3px 5px 0 0 var(--secondary-color);
+}
+
+.sale-title-banner {
+    position: relative;
+    z-index: 2;
+    width: clamp(240px, 50%, 1024px);
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #C99C45 0%, #E7C981 50%, #C99C45 100%);
+    border-top: 5px solid var(--secondary-color);
+    border-radius: 0 0 32px 32px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.sale-body {
+    padding-block: 36px 56px;
+}
+
+.section-subtitle {
+    letter-spacing: 0.45em;
+    text-indent: 0.45em;
+    line-height: 1;
+}
+
+.section-line {
+    width: 72px;
+    height: 2px;
+    background-color: var(--secondary-color);
+    margin-bottom: 3px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .sale-wing {
+        height: 32px;
+    }
+
+    .sale-title-banner {
+        height: 68px;
+        border-radius: 0 0 22px 22px;
+    }
+
+    .sale-body {
+        padding-block: 28px 44px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .section-subtitle {
+        letter-spacing: 0.25em;
+        text-indent: 0.25em;
+    }
+
+    .section-line {
+        width: 40px;
+    }
+}

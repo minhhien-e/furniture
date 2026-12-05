@@ -1,0 +1,310 @@
+header,
+.site-header {
+    display: contents;
+}
+
+.header-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Top announcement bar */
+.header-topbar {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    padding-block: 8px;
+}
+
+/* Main header bar */
+.header-main {
+    background-color: #ffffff;
+}
+
+.header-main-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 12px;
+}
+
+.header-logo {
+    flex-shrink: 0;
+    display: block;
+}
+
+.header-logo-img {
+    height: 76px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Nút Danh mục sản phẩm */
+.header-category-btn {
+    height: 46px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background: linear-gradient(90deg, #1E2D2D 0%, #445C5C 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+}
+
+.header-category-btn:hover {
+    opacity: 0.92;
+}
+
+/* Thanh tìm kiếm */
+.header-search {
+    flex: 1;
+    max-width: 440px;
+    height: 46px;
+    display: flex;
+}
+
+.header-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
+    border: 1px solid #d1d5db;
+    border-right: none;
+    background-color: #ffffff;
+    color: var(--primary-color);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.header-search-input::placeholder {
+    color: #6b7280;
+}
+
+.header-search-input:focus {
+    border-color: var(--primary-color);
+}
+
+.header-search-btn {
+    width: 52px;
+    height: 100%;
+    flex-shrink: 0;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+}
+
+.header-search-btn:hover {
+    opacity: 0.9;
+}
+
+/* Hotline pill */
+.header-hotline {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    height: 52px;
+    padding: 0 22px 0 64px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #CC0000 0%, #990000 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-hotline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #4E6D6D 0%, #1E2D2D 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.header-hotline:hover::before {
+    opacity: 1;
+}
+
+.header-hotline-icon {
+    position: absolute;
+    left: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 54px;
+    height: 54px;
+    border-radius: 9999px;
+    background-color: #FAF3E3;
+    border: 5px solid var(--secondary-color);
+    box-shadow: 0 0 0 3px #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-hotline-svg {
+    width: 24px;
+    height: 24px;
+    background-color: #BB0508;
+    -webkit-mask: url('/assets/images/icons/phone.svg') no-repeat center / contain;
+    mask: url('/assets/images/icons/phone.svg') no-repeat center / contain;
+    transition: background-color 0.3s ease;
+}
+
+.header-hotline:hover .header-hotline-svg {
+    background-color: #4E6D6D;
+}
+
+.header-hotline-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.header-hotline-label {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+.header-hotline-number {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+/* Thanh điều hướng */
+.header-nav {
+    background-color: var(--primary-color);
+}
+
+.header-nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 36px;
+    padding-block: 14px;
+    list-style: none;
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.header-nav-list .active {
+    color: var(--secondary-color);
+}
+
+.header-nav-list .list-item-hover:hover {
+    transform: translateY(-2px);
+}
+
+/* Laptop nhỏ */
+@media (max-width: 1199px) {
+    .header-main-inner {
+        gap: 14px;
+    }
+
+    .header-category-btn {
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    .header-hotline-number {
+        font-size: 16px;
+    }
+
+    .header-nav-list {
+        gap: 12px 24px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .header-main-inner {
+        flex-wrap: wrap;
+    }
+
+    .header-logo {
+        order: 1;
+    }
+
+    .header-hotline {
+        order: 2;
+    }
+
+    .header-category-btn {
+        order: 3;
+    }
+
+    .header-search {
+        order: 4;
+        max-width: none;
+        flex: 1 1 240px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+    .header-topbar {
+        font-size: 12px;
+        padding-block: 6px;
+    }
+
+    .header-logo-img {
+        height: 56px;
+    }
+
+    .header-hotline {
+        height: 44px;
+        padding: 0 16px 0 52px;
+    }
+
+    .header-hotline-icon {
+        width: 46px;
+        height: 46px;
+        border-width: 4px;
+    }
+
+    .header-hotline-number {
+        font-size: 15px;
+    }
+
+    .header-category-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-search {
+        flex-basis: 100%;
+    }
+
+    .header-nav-list {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 20px;
+        padding-block: 12px;
+    }
+}
