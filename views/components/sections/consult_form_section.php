@@ -1,5 +1,4 @@
 <div class="consult-section">
-    <!-- Dải mờ tối chạy ngang phía dưới bên trái trên desktop -->
     <div class="hidden lg:block absolute inset-x-0 bottom-0 h-52 bg-black/45 backdrop-blur-sm border-t border-white/20"
         aria-hidden="true"></div>
 
@@ -28,8 +27,7 @@
                     <form class="mt-5 space-y-4" method="POST" action="#">
                         <div>
                             <label for="consult-name" class="block text-sm font-medium">Họ và tên</label>
-                            <input id="consult-name" name="name" type="text" required
-                                placeholder="Nhập họ và tên..."
+                            <input id="consult-name" name="name" type="text" required placeholder="Nhập họ và tên..."
                                 class="w-full mt-1.5 px-4 py-2.5 text-sm border border-gray-200 rounded-full outline-none focus:border-gray-400" />
                         </div>
 
@@ -54,8 +52,8 @@
 
                         <button type="submit"
                             class="consult-submit-btn w-full py-3 px-6 rounded-full text-sm font-semibold flex items-center justify-center gap-2.5 hover:opacity-90 transition-opacity">
-                            <img src="/assets/images/icons/send.svg" alt="Gửi yêu cầu tư vấn" title="Gửi yêu cầu tư vấn" width="21" height="21" loading="lazy"
-                                decoding="async" class="w-5 h-5" />
+                            <img src="/assets/images/icons/send.svg" alt="Gửi yêu cầu tư vấn" title="Gửi yêu cầu tư vấn"
+                                width="21" height="21" loading="lazy" decoding="async" class="w-5 h-5" />
                             <span>Gửi yêu cầu để được tư vấn</span>
                         </button>
                     </form>

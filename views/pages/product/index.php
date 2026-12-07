@@ -7,7 +7,7 @@ $activeSlug = $activeCategory['slug'] ?? '';
 
 <?php require __DIR__ . '/../../components/ui/breadcrumb.php'; ?>
 
-<!-- Thanh danh mục tròn (tái sử dụng category_item.php) -->
+<!-- Thanh danh mục -->
 <section class="py-4" aria-label="Danh mục sản phẩm">
     <div class="page-container">
         <div class="product-categories-box">

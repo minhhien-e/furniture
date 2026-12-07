@@ -1,19 +1,4 @@
-/**
- * Collapsible Content - thu gọn nội dung dài có hiệu ứng mờ đáy + nút Xem thêm / Thu gọn.
- *
- * Markup:
- * <div data-collapsible>
- *     <div class="collapsible-content is-collapsed" data-collapsible-body style="--collapsible-height: 480px;">
- *         ...nội dung...
- *         <div class="collapsible-fade" aria-hidden="true"></div>
- *     </div>
- *     <button type="button" data-collapsible-toggle
- *         data-expand-label="Xem thêm bài viết"
- *         data-collapse-label="Thu gọn bài viết">
- *         Xem thêm bài viết
- *     </button>
- * </div>
- */
+
 (function () {
     'use strict';
 
@@ -29,7 +14,6 @@
             var expandLabel = btn.getAttribute('data-expand-label') || btn.textContent.trim() || 'Xem thêm';
             var collapseLabel = btn.getAttribute('data-collapse-label') || 'Thu gọn';
 
-            // Nếu nội dung ngắn hơn chiều cao tối đa thì không cần mờ đáy và nút mở rộng
             if (body.scrollHeight <= body.clientHeight + 4) {
                 body.classList.remove('is-collapsed');
                 btn.style.display = 'none';

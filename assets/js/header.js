@@ -1,8 +1,3 @@
-/**
- * Header xổ xuống cho tablet / mobile.
- * - Bấm nút [data-header-toggle] để mở / đóng [data-header-dropdown].
- * - Tự đóng khi: bấm ra ngoài, nhấn Esc, bấm vào link trong menu, hoặc màn hình >= 1024px.
- */
 (function () {
     'use strict';
 
