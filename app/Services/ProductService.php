@@ -27,4 +27,9 @@ class ProductService extends AbstractSluggableService
     {
         return $this->productRepo->getByCategory($categorySlug, $limit);
     }
+
+    public function paginate(?string $categorySlug = null, int $offset = 0, int $limit = 12): array
+    {
+        return $this->productRepo->paginate($categorySlug, $offset, $limit);
+    }
 }

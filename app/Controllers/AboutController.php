@@ -38,10 +38,6 @@ class AboutController extends BaseController
         $this->render('pages/about/index', [
             'pageTitle' => 'Giới thiệu – Đồ Gỗ Lâm Thành Bình',
             'metaDescription' => 'Tìm hiểu câu chuyện thương hiệu, tầm nhìn, sứ mệnh, giá trị cốt lõi và hành trình hơn 20 năm chế tác nội thất gỗ tự nhiên của Đồ Gỗ Lâm Thành Bình.',
-            'breadcrumbs' => [
-                ['label' => 'Trang chủ', 'url' => '/'],
-                ['label' => 'Giới thiệu', 'url' => null],
-            ],
             'about' => $about,
             'aboutExtraStory' => $about['extra_story'] ?? '',
             'aboutStatistics' => $this->siteService->getAboutStatistics(),

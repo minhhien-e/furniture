@@ -136,4 +136,27 @@ class ProductRepository implements SluggableRepositoryInterface
 
         return $limit === null ? $result : array_slice($result, 0, $limit);
     }
+
+    public function paginate(?string $categorySlug = null, int $offset = 0, int $limit = 12): array
+    {
+        $offset = max(0, $offset);
+        $limit = max(1, min(48, $limit));
+
+        $all = $categorySlug !== null
+            ? $this->getByCategory($categorySlug, null)
+            : $this->getAll();
+
+        $total = count($all);
+        $items = array_slice($all, $offset, $limit);
+        $nextOffset = $offset + count($items);
+
+        return [
+            'items' => $items,
+            'total' => $total,
+            'offset' => $offset,
+            'limit' => $limit,
+            'nextOffset' => $nextOffset,
+            'remaining' => max(0, $total - $nextOffset),
+        ];
+    }
 }

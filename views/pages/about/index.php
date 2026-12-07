@@ -24,7 +24,13 @@ $pageScripts[] = '/assets/js/collapsible.js';
     </div>
 </section>
 
-<?php require __DIR__ . '/../../components/ui/breadcrumb.php'; ?>
+<?php
+$breadcrumbs = [
+    ['label' => 'Trang chủ', 'url' => '/'],
+    ['label' => 'Giới thiệu', 'url' => null],
+];
+require __DIR__ . '/../../components/ui/breadcrumb.php';
+?>
 
 <section aria-label="Về chúng tôi">
     <?php

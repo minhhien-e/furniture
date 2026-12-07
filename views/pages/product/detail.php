@@ -6,6 +6,15 @@ $pageScripts[] = '/assets/js/collapsible.js';
 $gallery = $product['gallery'];
 $mainImage = $gallery[0];
 $zaloUrl = 'https://zalo.me/' . preg_replace('/\D+/', '', $site['hotline_tel'] ?? '0829598539');
+
+$breadcrumbs = [
+    ['label' => 'Trang chủ', 'url' => '/'],
+    ['label' => 'Sản phẩm', 'url' => '/san-pham'],
+];
+if (!empty($category)) {
+    $breadcrumbs[] = ['label' => $category['name'], 'url' => '/danh-muc/' . $category['slug']];
+}
+$breadcrumbs[] = ['label' => $product['name'], 'url' => null];
 ?>
 
 <?php require __DIR__ . '/../../components/ui/breadcrumb.php'; ?>

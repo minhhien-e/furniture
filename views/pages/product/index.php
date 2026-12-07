@@ -3,6 +3,14 @@ $pageStyles[] = '/assets/css/pages/product.css';
 $pageScripts[] = '/assets/js/load-more.js';
 $pageScripts[] = '/assets/js/collapsible.js';
 $activeSlug = $activeCategory['slug'] ?? '';
+
+$breadcrumbs = [
+    ['label' => 'Trang chủ', 'url' => '/'],
+    ['label' => 'Sản phẩm', 'url' => $activeCategory ? '/san-pham' : null],
+];
+if ($activeCategory) {
+    $breadcrumbs[] = ['label' => $activeCategory['name'], 'url' => null];
+}
 ?>
 
 <?php require __DIR__ . '/../../components/ui/breadcrumb.php'; ?>
