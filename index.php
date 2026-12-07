@@ -2,7 +2,10 @@
 
 if (PHP_SAPI === 'cli-server') {
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    if ($path !== '/' && $path !== '/index.php' && is_file(__DIR__ . $path)) {
+    $file = realpath(__DIR__ . rawurldecode($path ?: '/'));
+    $assets = realpath(__DIR__ . '/assets') . DIRECTORY_SEPARATOR;
+    if ($file !== false && is_file($file)
+        && (str_starts_with($file, $assets) || $file === __DIR__ . DIRECTORY_SEPARATOR . 'robots.txt')) {
         return false;
     }
 }

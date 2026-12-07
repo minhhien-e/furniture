@@ -12,12 +12,12 @@
         <div class="header-main">
             <div class="page-container header-main-inner">
                 <a href="/" class="header-logo" aria-label="Trang chủ <?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>">
-                    <img src="/assets/images/logo.png" alt="<?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>"
+                    <img src="/assets/images/logo.jpg" alt="<?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>"
                         width="76" height="76" fetchpriority="high" class="header-logo-img" />
                 </a>
 
                 <button type="button" class="header-category-btn">
-                    <img src="/assets/images/icons/category_search.svg" alt="" width="20" height="20"
+                    <img src="/assets/images/icons/category_search.svg" alt="Mở danh mục sản phẩm" title="Mở danh mục sản phẩm" width="20" height="20"
                         class="w-5 h-5 shrink-0" />
                     <span>DANH MỤC SẢN PHẨM</span>
                 </button>
@@ -26,7 +26,7 @@
                     <input type="text" name="q" class="header-search-input" placeholder="Bạn cần tìm gì ..."
                         aria-label="Tìm kiếm sản phẩm" />
                     <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
-                        <img src="/assets/images/icons/search.svg" alt="" width="20" height="20" class="w-5 h-5" />
+                        <img src="/assets/images/icons/search.svg" alt="Tìm kiếm" title="Tìm kiếm" width="20" height="20" class="w-5 h-5" />
                     </button>
                 </form>
 
@@ -56,7 +56,7 @@
             <div class="page-container header-dropdown-inner">
                 <div class="header-dropdown-actions">
                     <button type="button" class="header-category-btn header-dropdown-category">
-                        <img src="/assets/images/icons/category_search.svg" alt="" width="20" height="20"
+                        <img src="/assets/images/icons/category_search.svg" alt="Mở danh mục sản phẩm" title="Mở danh mục sản phẩm" width="20" height="20"
                             class="w-5 h-5 shrink-0" />
                         <span>DANH MỤC SẢN PHẨM</span>
                     </button>

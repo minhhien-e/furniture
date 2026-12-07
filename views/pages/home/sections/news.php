@@ -9,7 +9,6 @@ $otherNews = array_slice($newsList ?? [], 1, 4);
     require __DIR__ . '/../../../components/ui/section_heading.php';
     ?>
 
-    <!-- Phần 1: Cột trái bài viết active (dạng cột) + Cột phải danh sách bài viết deactive (dạng dòng) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         <?php if ($featuredNews): ?>
             <div class="lg:col-span-6">
@@ -33,7 +32,6 @@ $otherNews = array_slice($newsList ?? [], 1, 4);
         <?php endif; ?>
     </div>
 
-    <!-- Phần 2: Nút xem tất cả bài viết căn giữa -->
     <?php
     $btnAllUrl = '/tin-tuc';
     $btnAllLabel = 'Xem tất cả bài viết';

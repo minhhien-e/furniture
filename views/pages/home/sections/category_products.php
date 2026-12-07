@@ -9,7 +9,6 @@
     $isRightBanner = ($bannerPosition ?? 'left') === 'right';
     ?>
 
-    <!-- Phần trên: Banner + lưới sản phẩm (giữ layout ngang trên mọi màn hình: Mobile 1 cột 2 sp, Tablet 2 cột 4 sp, Desktop 3 cột 6 sp) -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
         <?php if (!$isRightBanner): ?>
             <?php require __DIR__ . '/../../../components/cards/category_banner.php'; ?>
@@ -24,7 +23,6 @@
         <?php endif; ?>
     </div>
 
-    <!-- Phần dưới: Nút xem tất cả căn giữa (tái sử dụng component btn_view_all) -->
     <?php
     $btnAllUrl = '/danh-muc/' . $bannerCategory['slug'];
     $btnAllLabel = 'Xem tất cả sản phẩm';

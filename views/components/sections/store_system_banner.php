@@ -6,10 +6,10 @@
         </h2>
 
         <a href="#footer" class="group inline-flex items-center gap-3 text-sm md:text-base font-medium link-hover">
-            <img src="/assets/images/icons/location.svg" alt="" width="27" height="27" loading="lazy" decoding="async"
+            <img src="/assets/images/icons/location.svg" alt="Vị trí cửa hàng" title="Vị trí cửa hàng" width="27" height="27" loading="lazy" decoding="async"
                 class="w-7 h-7 shrink-0" />
             <span>Xem ngay tại đây</span>
-            <img src="/assets/images/icons/next.svg" alt="" width="40" height="22" loading="lazy" decoding="async"
+            <img src="/assets/images/icons/next.svg" alt="Xem thêm" title="Xem thêm" width="40" height="22" loading="lazy" decoding="async"
                 class="w-10 h-auto shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
         </a>
     </div>

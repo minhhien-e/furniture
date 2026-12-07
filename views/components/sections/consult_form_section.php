@@ -54,7 +54,7 @@
 
                         <button type="submit"
                             class="consult-submit-btn w-full py-3 px-6 rounded-full text-sm font-semibold flex items-center justify-center gap-2.5 hover:opacity-90 transition-opacity">
-                            <img src="/assets/images/icons/send.svg" alt="" width="21" height="21" loading="lazy"
+                            <img src="/assets/images/icons/send.svg" alt="Gửi yêu cầu tư vấn" title="Gửi yêu cầu tư vấn" width="21" height="21" loading="lazy"
                                 decoding="async" class="w-5 h-5" />
                             <span>Gửi yêu cầu để được tư vấn</span>
                         </button>

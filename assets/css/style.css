@@ -50,6 +50,27 @@ body {
     --btn-hover-color: var(--primary-color);
 }
 
+/* Nút kính mờ dùng chung trên nền ảnh (350x60 theo thiết kế) */
+.btn-glass {
+    width: 350px;
+    max-width: 100%;
+    height: 60px;
+    padding-inline: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    --btn-hover-bg: var(--secondary-color);
+    --btn-hover-color: var(--primary-color);
+}
+
 .btn-hover:hover::before {
     transform: scaleX(1);
 }
@@ -149,7 +170,7 @@ a.tag-pill:hover {
 
 /* Section đánh giá khách hàng (dùng chung nhiều trang) */
 .review-section {
-    background-image: url('../images/background_comments.png');
+    background-image: url('../images/background_comments.jpg');
     background-position: center bottom;
     background-size: cover;
     background-repeat: no-repeat;
@@ -158,7 +179,7 @@ a.tag-pill:hover {
 /* Section đăng ký tư vấn (dùng chung nhiều trang) */
 .consult-section {
     position: relative;
-    background-image: url('../images/background_form.png');
+    background-image: url('../images/background_form.jpg');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;

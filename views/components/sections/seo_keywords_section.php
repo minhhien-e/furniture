@@ -9,7 +9,7 @@
             <div class="flex flex-wrap gap-2 mt-4">
                 <?php foreach ($seoSection['keywords'] as $kw): ?>
                     <a href="/?q=<?= urlencode($kw) ?>" class="tag-pill">
-                        <img src="/assets/images/bell.svg" alt="" width="14" height="14" loading="lazy" decoding="async"
+                        <img src="/assets/images/bell.svg" alt="Từ khóa nổi bật" title="Từ khóa nổi bật" width="14" height="14" loading="lazy" decoding="async"
                             class="w-3.5 h-3.5" />
                         <span><?= htmlspecialchars($kw, ENT_QUOTES, 'UTF-8') ?></span>
                     </a>

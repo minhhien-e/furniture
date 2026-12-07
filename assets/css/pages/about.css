@@ -1,0 +1,515 @@
+/* =========================================================
+   TRANG GIỚI THIỆU
+   ========================================================= */
+
+/* ----- Hero đầu trang Giới thiệu ----- */
+.about-hero {
+    width: 100%;
+    min-height: clamp(240px, 30vw, 420px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.55) 100%),
+        url('../../images/why.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.about-hero-title {
+    font-family: 'Times New Roman', serif;
+    font-size: clamp(28px, 4.2vw, 56px);
+    line-height: 1.2;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+}
+
+.about-hero-sub {
+    font-family: var(--font-primary);
+    font-size: clamp(16px, 1.8vw, 24px);
+    font-weight: 300;
+}
+
+/* ----- Tái sử dụng style section_heading, why.php, about.php ----- */
+.section-subtitle {
+    letter-spacing: 0.45em;
+    text-indent: 0.45em;
+    line-height: 1;
+}
+
+.section-line {
+    width: 72px;
+    height: 2px;
+    background-color: var(--secondary-color);
+    margin-bottom: 3px;
+}
+
+.why-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(300px, 38vw, 540px);
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 45%),
+        url('../../images/why.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    isolation: isolate;
+}
+
+.why-legacy-mask {
+    width: 100%;
+    background-color: #ffffff;
+    mix-blend-mode: screen;
+    overflow: hidden;
+}
+
+.why-legacy-text {
+    color: #000000;
+    font-weight: 900;
+    font-size: clamp(64px, 20vw, 290px);
+    line-height: 1;
+    margin-top: -0.215em;
+    margin-bottom: -0.08em;
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.about-section {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.about-decor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-watermark {
+    position: absolute;
+    top: 46%;
+    left: -12px;
+    transform: translateY(-50%);
+    font-size: clamp(64px, 7.5vw, 112px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--secondary-color);
+    opacity: 0.14;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+@font-face {
+    font-family: 'SVN-Gilroy';
+    src: url('../../font/svn-gilroy/SVN-Gilroy%20(Regular).otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Gilroy';
+    src: url('../../font/svn-gilroy/SVN-Gilroy%20(Bold).otf') format('opentype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+.about-stats-section,
+.about-vision-section,
+.about-history {
+    font-family: var(--font-primary);
+}
+
+/* ----- Phần 1: Những con số ấn tượng ----- */
+.about-stats-section {
+    position: relative;
+    background-color: var(--primary-color);
+    background-image: url('../../images/background_conso.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-bottom: clamp(6px, 1.2vw, 16px) solid var(--secondary-color);
+    overflow: hidden;
+}
+
+.about-stats-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: start;
+    min-height: 23vw;
+    padding-block: clamp(24px, 2.7vw, 44px);
+    color: #fff;
+}
+
+.about-stats-heading h2 {
+    font-size: clamp(16px, 1.75vw, 26px);
+    font-weight: 700;
+}
+
+.about-stats-heading p,
+.about-stat-item dt {
+    font-size: clamp(13px, 1.2vw, 18px);
+}
+
+.about-stats-image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 27%;
+    height: auto;
+    display: block;
+}
+
+.about-stats-list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    border-inline-start: 1px solid rgb(255 255 255 / 45%);
+    padding-inline-start: clamp(14px, 1.8vw, 28px);
+}
+
+.about-stat-item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: clamp(6px, 1vw, 15px);
+}
+
+.about-stat-value::before {
+    content: "";
+    display: block;
+    width: 1em;
+    height: 1px;
+    margin-bottom: 0.1em;
+    background: currentColor;
+}
+
+.about-stat-value {
+    color: var(--secondary-color);
+    font-size: clamp(28px, 4.75vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* ----- Phần 2: Tầm nhìn & Sứ mệnh ----- */
+.about-vision-section {
+    position: relative;
+    background: linear-gradient(#fff 12%, #eee 50%);
+    overflow: hidden;
+    min-height: 65.5vw;
+}
+
+.about-vision-bg {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: 52%;
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-vision-curtain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.about-vision-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 84%;
+    margin-inline: auto;
+    padding-top: 11.5vw;
+}
+
+.about-vision-copy {
+    width: min(76%, 440px);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.about-vision-copy p,
+.about-history-copy p {
+    margin-top: 0.5em;
+    font-size: clamp(13px, 1.12vw, 17px);
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+.about-vision-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(8px, 1.8vw, 26px);
+    font-size: clamp(18px, 2.2vw, 34px);
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+.about-vision-heading::before,
+.about-vision-heading::after {
+    content: "";
+    width: clamp(16px, 4vw, 60px);
+    height: 1.5px;
+    background-color: var(--secondary-color);
+}
+
+/* ----- Phần 3: Giá trị cốt lõi ----- */
+.about-values-section {
+    position: relative;
+    background-color: color-mix(in srgb, var(--secondary-color) 16%, #ffffff);
+    overflow: hidden;
+}
+
+.about-values-decor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    max-width: 34%;
+    object-fit: contain;
+    object-position: right center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-values-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-block: 12px;
+}
+
+.about-values-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 27px;
+    width: 1px;
+    background-color: color-mix(in srgb, var(--secondary-color) 75%, transparent);
+    z-index: 0;
+}
+
+.about-value-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.about-value-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    border: 1.5px solid var(--secondary-color);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--secondary-color) 28%, transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ----- Phần 4: Lịch sử hình thành ----- */
+.about-history {
+    padding-block: clamp(28px, 2vw, 40px);
+}
+
+.about-history > :first-child {
+    padding-bottom: clamp(20px, 2.4vw, 36px);
+}
+
+.about-history .section-subtitle {
+    font-size: clamp(13px, 1.2vw, 18px);
+}
+
+.about-history .section-line {
+    width: clamp(32px, 4.3vw, 64px);
+}
+
+.about-history h2 {
+    font-size: clamp(22px, 2.25vw, 34px);
+}
+
+.about-history-track {
+    border-bottom: 1px solid rgb(35 51 51 / 60%);
+}
+
+.about-history-tabs {
+    display: flex;
+    width: min(90%, 1280px);
+    margin-inline: auto;
+}
+
+.about-history-tab {
+    position: relative;
+    flex: 1 1 0;
+    padding: 8px 0 15px;
+    font-size: clamp(13px, 1.2vw, 18px);
+    font-weight: 500;
+    /* Keep inactive years readable against the white timeline background. */
+    color: #4b5563;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.about-history-tab:hover {
+    color: var(--primary-color);
+}
+
+.about-history-tab:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+.about-history-tab.is-active {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: clamp(16px, 1.7vw, 25px);
+}
+
+.about-history-tab::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--primary-color);
+    background-color: #fff;
+    transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.about-history-tab.is-active::after {
+    background-color: var(--primary-color);
+}
+
+.about-history-content {
+    width: min(72%, 1040px);
+    margin: clamp(24px, 3.5vw, 52px) auto 0;
+}
+
+.about-history-photo {
+    aspect-ratio: 2.56;
+    overflow: hidden;
+}
+
+.about-history-copy {
+    margin: clamp(14px, 1.8vw, 26px) auto 0;
+    text-align: center;
+}
+
+.about-history-copy h3 {
+    color: var(--primary-color);
+    font-size: clamp(16px, 1.65vw, 24px);
+    font-weight: 700;
+}
+
+.about-history-panel {
+    display: none;
+}
+
+.about-history-panel.is-active {
+    display: block;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1023px) {
+    .about-values-decor {
+        opacity: 0.25;
+        max-width: 40%;
+    }
+}
+
+@media (max-width: 639px) {
+    .about-stats-inner {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-bottom: calc(24px + 16vw);
+    }
+
+    .about-stats-list {
+        gap: 8px;
+        border-inline-start: 0;
+        padding-inline-start: 0;
+    }
+
+    .about-stats-image {
+        width: 34%;
+    }
+
+    .about-vision-content {
+        width: auto;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 20px 0;
+    }
+
+    .about-vision-copy {
+        width: min(100%, 360px);
+    }
+
+    .about-vision-bg,
+    .about-vision-curtain {
+        top: auto;
+        bottom: 0;
+        object-fit: cover;
+    }
+
+    .about-vision-bg {
+        height: 31vw;
+    }
+
+    .about-vision-curtain {
+        height: 60vw;
+    }
+
+    .about-vision-section {
+        padding-bottom: 62vw;
+    }
+
+    .about-history-content {
+        width: calc(100% - 32px);
+    }
+
+    .about-history-photo {
+        aspect-ratio: 16 / 9;
+    }
+
+    .about-values-decor {
+        display: none;
+    }
+
+    .about-values-timeline::before {
+        left: 23px;
+    }
+
+    .about-value-icon {
+        width: 48px;
+        height: 48px;
+    }
+}

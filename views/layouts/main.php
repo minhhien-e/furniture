@@ -4,7 +4,7 @@ $schemaData = [
     '@type' => 'FurnitureStore',
     'name' => $site['brand'],
     'url' => $site['website_url'],
-    'logo' => rtrim($site['website_url'], '/') . '/assets/images/logo.png',
+    'logo' => rtrim($site['website_url'], '/') . '/assets/images/logo.jpg',
     'image' => $ogImage,
     'description' => $site['description'],
     'telephone' => '+84' . ltrim($site['hotline_tel'], '0'),
@@ -49,7 +49,9 @@ $schemaData = [
         <?= json_encode($schemaData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
     </script>
 
+    <link rel="preload" href="<?= '/assets/css/style.css' ?>" as="style">
     <link rel="stylesheet" href="<?= '/assets/css/style.css' ?>">
+    <link rel="preload" href="<?= '/assets/css/components/header.css' ?>" as="style">
     <link rel="stylesheet" href="<?= '/assets/css/components/header.css' ?>">
     <link rel="stylesheet" href="<?= '/assets/css/components/footer.css' ?>">
     <?php foreach (array_unique($pageStyles) as $stylePath): ?>
@@ -61,8 +63,6 @@ $schemaData = [
     <link rel="stylesheet" href="<?= '/assets/css/responsive/mobile.css' ?>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="<?= '/assets/js/header.js' ?>" defer></script>
-    <script src="<?= '/assets/js/infinite-slider.js' ?>" defer></script>
-    <script src="<?= '/assets/js/collapsible.js' ?>" defer></script>
     <?php foreach (array_unique($pageScripts) as $scriptPath): ?>
         <script src="<?= $scriptPath ?>" defer></script>
     <?php endforeach; ?>

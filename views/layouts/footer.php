@@ -3,7 +3,7 @@
         <!-- Logo -->
         <div class="footer-logo">
             <a href="/" aria-label="Trang chủ <?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>">
-                <img src="/assets/images/logo.png" alt="<?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>"
+                <img src="/assets/images/logo.jpg" alt="<?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($site['brand'], ENT_QUOTES, 'UTF-8') ?>"
                     width="112" height="112" loading="lazy" decoding="async" class="footer-logo-img" />
             </a>
         </div>
@@ -15,7 +15,7 @@
                 <?php foreach ($socialLinks as $social): ?>
                     <a href="<?= htmlspecialchars($social['url'], ENT_QUOTES, 'UTF-8') ?>" class="footer-social-link"
                         aria-label="<?= htmlspecialchars($social['label'], ENT_QUOTES, 'UTF-8') ?>">
-                        <img src="<?= htmlspecialchars($social['icon'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="18"
+                        <img src="<?= htmlspecialchars($social['icon'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($social['label'], ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($social['label'], ENT_QUOTES, 'UTF-8') ?>" width="18"
                             height="18" loading="lazy" decoding="async" class="footer-social-icon" />
                     </a>
                 <?php endforeach; ?>

@@ -1,5 +1,5 @@
 <div class="why-section bg-white">
-    <!-- Phần 1: Banner nền ảnh why.png + section_heading + chữ cắt nền LEGACY -->
+    <!-- Phần 1: Banner nền ảnh why.jpg + section_heading + chữ cắt nền LEGACY -->
     <div class="why-banner">
         <div class="page-container pt-8 md:pt-12 text-white">
             <?php

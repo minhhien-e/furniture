@@ -142,7 +142,6 @@
         this.track.style.transition = animate ? '' : 'none';
         this.track.style.transform = 'translate3d(' + (-px) + 'px, 0, 0)';
         if (!animate) {
-            void this.track.offsetWidth; // ép trình duyệt áp dụng ngay, tránh giật
         }
     };
 

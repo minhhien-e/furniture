@@ -10,10 +10,10 @@ class ProductRepository implements SluggableRepositoryInterface
         $products = [];
 
         $defaultGallery = [
-            '/assets/images/image.png',
-            '/assets/images/categories_1.png',
-            '/assets/images/about-1.png',
-            '/assets/images/category.png',
+            '/assets/images/image.jpg',
+            '/assets/images/categories_1.jpg',
+            '/assets/images/about-1.jpg',
+            '/assets/images/category.jpg',
         ];
 
         $defaultShortDescriptions = [
@@ -40,19 +40,19 @@ class ProductRepository implements SluggableRepositoryInterface
                 'id' => 'thiet-ke-hai-hoa',
                 'title' => 'Thiết kế hài hòa, tiện dụng',
                 'content' => 'Bộ sản phẩm gồm bàn trà và 2 ghế thích hợp sử dụng tại nhiều không gian khác nhau trong ngôi nhà. Kích thước gọn gàng giúp sản phẩm dễ sắp xếp và sử dụng trong nhiều diện tích phòng khác nhau.',
-                'image' => '/assets/images/image.png',
+                'image' => '/assets/images/image.jpg',
             ],
             [
                 'id' => 've-dep-tu-nhien',
                 'title' => 'Vẻ đẹp tự nhiên của chất liệu gỗ',
                 'content' => 'Bề mặt gỗ giữ được màu sắc và đường vân tự nhiên, tạo cảm giác ấm áp và gần gũi. Các chi tiết được hoàn thiện chỉn chu, góp phần tăng thêm thẩm mỹ và giá trị sử dụng của sản phẩm.',
-                'image' => '/assets/images/about-1.png',
+                'image' => '/assets/images/about-1.jpg',
             ],
             [
                 'id' => 'bao-quan-va-su-dung',
                 'title' => 'Hướng dẫn sử dụng và bảo quản',
                 'content' => 'Đặt sản phẩm ở nơi khô ráo, tránh ánh nắng trực tiếp kéo dài và lau chùi định kỳ bằng khăn mềm khô để giữ bề mặt gỗ luôn sáng bóng, bền đẹp theo thời gian.',
-                'image' => '/assets/images/categories_1.png',
+                'image' => '/assets/images/categories_1.jpg',
             ],
         ];
 
@@ -65,7 +65,7 @@ class ProductRepository implements SluggableRepositoryInterface
                 $i,
                 'Bộ Bàn Trà Gỗ Đỏ 2 Ghế',
                 'bo-ban-tra-go-do-2-ghe-' . $i,
-                '/assets/images/image.png',
+                '/assets/images/image.jpg',
                 15000000,
                 $isPricePublic,
                 $isSale,

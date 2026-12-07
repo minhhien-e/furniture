@@ -11,6 +11,7 @@ $reviewRating = (int) ($review['rating'] ?? 5);
         <?php if ($reviewAvatar !== ''): ?>
             <img src="<?= htmlspecialchars($reviewAvatar, ENT_QUOTES, 'UTF-8') ?>"
                 alt="Khách hàng <?= htmlspecialchars($reviewName, ENT_QUOTES, 'UTF-8') ?>" width="64" height="64"
+                title="Ảnh đại diện khách hàng <?= htmlspecialchars($reviewName, ENT_QUOTES, 'UTF-8') ?>"
                 loading="lazy" decoding="async" class="w-full h-full object-cover" />
         <?php endif; ?>
     </div>
@@ -20,7 +21,7 @@ $reviewRating = (int) ($review['rating'] ?? 5);
         <!-- Dãy sao đánh giá -->
         <div class="flex items-center justify-center gap-1.5" aria-label="Đánh giá <?= $reviewRating ?> trên 5 sao">
             <?php for ($i = 0; $i < $reviewRating; $i++): ?>
-                <img src="/assets/images/icons/star.svg" alt="" width="21" height="20" loading="lazy" decoding="async"
+                <img src="/assets/images/icons/star.svg" alt="Ngôi sao đánh giá" title="Ngôi sao đánh giá" width="21" height="20" loading="lazy" decoding="async"
                     class="w-5 h-5" />
             <?php endfor; ?>
         </div>
@@ -36,9 +37,9 @@ $reviewRating = (int) ($review['rating'] ?? 5);
         </blockquote>
 
         <!-- Icon ngoặc kép trên trái & dưới phải -->
-        <img src="/assets/images/icons/quote.svg" alt="" width="31" height="22" loading="lazy" decoding="async"
+        <img src="/assets/images/icons/quote.svg" alt="Dấu ngoặc kép" title="Dấu ngoặc kép" width="31" height="22" loading="lazy" decoding="async"
             aria-hidden="true" class="absolute top-16 left-8 w-7 h-auto -scale-x-100 pointer-events-none" />
-        <img src="/assets/images/icons/quote.svg" alt="" width="31" height="22" loading="lazy" decoding="async"
+        <img src="/assets/images/icons/quote.svg" alt="Dấu ngoặc kép" title="Dấu ngoặc kép" width="31" height="22" loading="lazy" decoding="async"
             aria-hidden="true" class="absolute bottom-4 right-8 w-7 h-auto pointer-events-none" />
     </div>
 </article>

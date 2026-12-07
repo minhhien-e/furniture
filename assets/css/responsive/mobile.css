@@ -8,6 +8,20 @@
         padding-inline: 16px;
     }
 
+    .btn-glass {
+        width: 240px;
+        height: 48px;
+        font-size: 15px;
+    }
+
+    .home-hero {
+        min-height: 280px;
+    }
+
+    .home-hero-inner {
+        padding-block: 32px 36px;
+    }
+
     .slider-nav-btn {
         width: 36px;
         height: 36px;

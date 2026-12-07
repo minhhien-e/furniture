@@ -40,4 +40,24 @@ class SiteService
     {
         return $this->siteRepo->getSeoKeywordsSection();
     }
+
+    public function getAboutStatistics(): array
+    {
+        return $this->siteRepo->getAboutStatistics();
+    }
+
+    public function getAboutVision(): array
+    {
+        return $this->siteRepo->getAboutVision();
+    }
+
+    public function getAboutValues(): array
+    {
+        return $this->siteRepo->getAboutValues();
+    }
+
+    public function getAboutHistory(): array
+    {
+        return $this->siteRepo->getAboutHistory();
+    }
 }

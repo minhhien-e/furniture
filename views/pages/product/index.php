@@ -1,6 +1,7 @@
 <?php
 $pageStyles[] = '/assets/css/pages/product.css';
 $pageScripts[] = '/assets/js/load-more.js';
+$pageScripts[] = '/assets/js/collapsible.js';
 $activeSlug = $activeCategory['slug'] ?? '';
 ?>
 

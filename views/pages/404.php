@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Không tìm thấy trang | Đồ Gỗ Lâm Thành Bình</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/png" href="/assets/images/logo.png">
+    <link rel="icon" type="image/png" href="/assets/images/logo.jpg">
     <link rel="stylesheet" href="/assets/css/style.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -15,7 +15,7 @@
     <main class="flex-1 flex items-center justify-center px-4 py-16">
         <div class="w-full max-w-xl bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-12 sm:px-12 text-center">
             <a href="/" class="inline-block" aria-label="Trang chủ Đồ Gỗ Lâm Thành Bình">
-                <img src="/assets/images/logo.png" alt="Đồ Gỗ Lâm Thành Bình" width="76" height="76"
+                <img src="/assets/images/logo.jpg" alt="Đồ Gỗ Lâm Thành Bình" title="Đồ Gỗ Lâm Thành Bình" width="76" height="76"
                     class="w-16 h-16 object-contain mx-auto" />
             </a>
 

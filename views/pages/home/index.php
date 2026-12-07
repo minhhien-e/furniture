@@ -1,7 +1,13 @@
 <?php
 $pageStyles[] = '/assets/css/pages/home.css';
+$pageScripts[] = '/assets/js/infinite-slider.js';
+$pageScripts[] = '/assets/js/collapsible.js';
 ?>
 <h1 class="sr-only"><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+
+<section aria-label="Banner giới thiệu">
+    <?php require __DIR__ . '/sections/hero_banner.php'; ?>
+</section>
 
 <section class="py-5" aria-label="Danh mục sản phẩm">
     <?php require __DIR__ . '/sections/categories.php'; ?>

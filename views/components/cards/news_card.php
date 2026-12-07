@@ -7,12 +7,11 @@ $active = !empty($isActive);
 ?>
 
 <?php if ($active): ?>
-    <!-- Layout active: dạng cột (bài viết nổi bật lớn bên trái) -->
     <article class="img-zoom-wrap flex flex-col h-full">
         <a href="<?= $newsUrl ?>" aria-label="<?= $newsTitle ?>"
             class="block w-full aspect-[16/10] overflow-hidden bg-gray-100">
-            <img src="<?= $newsImage ?>" alt="<?= $newsTitle ?>" width="640" height="400" loading="lazy"
-                decoding="async" class="img-zoom w-full h-full object-cover" />
+            <img src="<?= $newsImage ?>" alt="<?= $newsTitle ?>" title="<?= $newsTitle ?>" width="640" height="400" loading="lazy" decoding="async"
+                class="img-zoom w-full h-full object-cover" />
         </a>
 
         <h3 class="mt-4 text-lg font-bold leading-snug">
@@ -37,12 +36,11 @@ $active = !empty($isActive);
         </div>
     </article>
 <?php else: ?>
-    <!-- Layout deactive: dạng dòng ngang (danh sách bài viết bên phải) -->
     <article class="img-zoom-wrap flex items-start gap-4">
         <a href="<?= $newsUrl ?>" aria-label="<?= $newsTitle ?>"
             class="block w-36 sm:w-44 shrink-0 aspect-[16/10] overflow-hidden bg-gray-100">
-            <img src="<?= $newsImage ?>" alt="<?= $newsTitle ?>" width="320" height="200" loading="lazy"
-                decoding="async" class="img-zoom w-full h-full object-cover" />
+            <img src="<?= $newsImage ?>" alt="<?= $newsTitle ?>" title="<?= $newsTitle ?>" width="320" height="200" loading="lazy" decoding="async"
+                class="img-zoom w-full h-full object-cover" />
         </a>
 
         <div class="flex-1 min-w-0 flex flex-col items-start">
