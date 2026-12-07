@@ -49,31 +49,22 @@ $schemaData = [
         <?= json_encode($schemaData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
     </script>
 
-    <?php
-    // Gắn ?v=<thời gian sửa file> để trình duyệt luôn tải bản CSS/JS mới nhất
-    $asset = function (string $path): string {
-        $file = __DIR__ . '/../..' . $path;
-        $version = is_file($file) ? filemtime($file) : '1';
-        return htmlspecialchars($path . '?v=' . $version, ENT_QUOTES, 'UTF-8');
-    };
-    ?>
-    <link rel="stylesheet" href="<?= $asset('/assets/css/style.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('/assets/css/components/header.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('/assets/css/components/footer.css') ?>">
+    <link rel="stylesheet" href="<?= '/assets/css/style.css' ?>">
+    <link rel="stylesheet" href="<?= '/assets/css/components/header.css' ?>">
+    <link rel="stylesheet" href="<?= '/assets/css/components/footer.css' ?>">
     <?php foreach (array_unique($pageStyles) as $stylePath): ?>
-        <link rel="stylesheet" href="<?= $asset($stylePath) ?>">
+        <link rel="stylesheet" href="<?= $stylePath ?>">
     <?php endforeach; ?>
 
-    <!-- Responsive: nạp sau cùng, thứ tự lớn -> nhỏ để màn nhỏ ghi đè đúng -->
-    <link rel="stylesheet" href="<?= $asset('/assets/css/responsive/mini-pc.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('/assets/css/responsive/tablet.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('/assets/css/responsive/mobile.css') ?>">
+    <link rel="stylesheet" href="<?= '/assets/css/responsive/mini-pc.css' ?>">
+    <link rel="stylesheet" href="<?= '/assets/css/responsive/tablet.css' ?>">
+    <link rel="stylesheet" href="<?= '/assets/css/responsive/mobile.css' ?>">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="<?= $asset('/assets/js/header.js') ?>" defer></script>
-    <script src="<?= $asset('/assets/js/infinite-slider.js') ?>" defer></script>
-    <script src="<?= $asset('/assets/js/collapsible.js') ?>" defer></script>
+    <script src="<?= '/assets/js/header.js' ?>" defer></script>
+    <script src="<?= '/assets/js/infinite-slider.js' ?>" defer></script>
+    <script src="<?= '/assets/js/collapsible.js' ?>" defer></script>
     <?php foreach (array_unique($pageScripts) as $scriptPath): ?>
-        <script src="<?= $asset($scriptPath) ?>" defer></script>
+        <script src="<?= $scriptPath ?>" defer></script>
     <?php endforeach; ?>
 </head>
 
