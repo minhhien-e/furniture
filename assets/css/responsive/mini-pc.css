@@ -41,7 +41,7 @@
     }
 
     /* ----- Trang chủ ----- */
-    /* Danh mục: chuyển sang 1 dòng slider, tính tỉ lệ gap từ 30px gốc (1200 / 1440) */
+    /* Danh mục: chuyển sang 1 dòng slider, tính tỉ lệ gap từ 30px gốc  */
     .home-categories-slider {
         --cat-size: 116px;
         --cat-gap: calc(30px * 1200 / 1440);
