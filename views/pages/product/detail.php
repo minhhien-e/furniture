@@ -28,8 +28,8 @@ $breadcrumbs[] = ['label' => $product['name'], 'url' => null];
                 <div class="pd-main-image-wrap">
                     <img src="<?= htmlspecialchars($mainImage, ENT_QUOTES, 'UTF-8') ?>"
                         alt="<?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?>" width="640" height="480"
-                        title="<?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?>"
-                        data-pd-main-image class="w-full h-full object-cover" />
+                        title="<?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?>" data-pd-main-image
+                        class="w-full h-full object-cover" />
                 </div>
 
                 <?php if (count($gallery) > 1): ?>
@@ -57,8 +57,8 @@ $breadcrumbs[] = ['label' => $product['name'], 'url' => null];
                 <div class="flex flex-wrap items-center gap-2 mt-3">
                     <?php foreach ($product['tags'] ?? [] as $tag): ?>
                         <span class="tag-pill">
-                            <img src="/assets/images/bell.svg" alt="Nhãn sản phẩm" title="Nhãn sản phẩm" width="14" height="14" loading="lazy" decoding="async"
-                                class="w-3.5 h-3.5" />
+                            <img src="/assets/images/bell.svg" alt="Nhãn sản phẩm" title="Nhãn sản phẩm" width="14"
+                                height="14" loading="lazy" decoding="async" class="w-3.5 h-3.5" />
                             <span><?= htmlspecialchars($tag, ENT_QUOTES, 'UTF-8') ?></span>
                         </span>
                     <?php endforeach; ?>
@@ -104,8 +104,8 @@ $breadcrumbs[] = ['label' => $product['name'], 'url' => null];
 
                         <a href="<?= htmlspecialchars($zaloUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
                             rel="noopener noreferrer" class="pd-zalo-btn">
-                            <img src="/assets/images/icons/zalo.svg" alt="Liên hệ qua Zalo" title="Liên hệ qua Zalo" width="20" height="20" loading="lazy"
-                                decoding="async" class="w-5 h-5" />
+                            <img src="/assets/images/icons/zalo.svg" alt="Liên hệ qua Zalo" title="Liên hệ qua Zalo"
+                                width="20" height="20" loading="lazy" decoding="async" class="w-5 h-5" />
                             <span>Liên Hệ Zalo Ngay</span>
                         </a>
                     </div>
@@ -156,9 +156,8 @@ $breadcrumbs[] = ['label' => $product['name'], 'url' => null];
                                         <div class="mt-3 rounded-lg overflow-hidden bg-gray-100">
                                             <img src="<?= htmlspecialchars($sec['image'], ENT_QUOTES, 'UTF-8') ?>"
                                                 alt="<?= htmlspecialchars($sec['title'], ENT_QUOTES, 'UTF-8') ?>" width="760"
-                                                title="<?= htmlspecialchars($sec['title'], ENT_QUOTES, 'UTF-8') ?>"
-                                                height="440" loading="lazy" decoding="async"
-                                                class="w-full h-auto max-h-[380px] object-cover" />
+                                                title="<?= htmlspecialchars($sec['title'], ENT_QUOTES, 'UTF-8') ?>" height="440"
+                                                loading="lazy" decoding="async" class="w-full h-auto max-h-[380px] object-cover" />
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -168,10 +167,9 @@ $breadcrumbs[] = ['label' => $product['name'], 'url' => null];
                         </div>
 
                         <div class="mt-4 flex justify-center">
-                            <button type="button" data-collapsible-toggle
-                                data-expand-label="Xem thêm bài viết"
+                            <button type="button" data-collapsible-toggle data-expand-label="Xem thêm bài viết"
                                 data-collapse-label="Thu gọn bài viết"
-                                class="btn-hover inline-block px-7 py-2.5 text-sm font-medium border border-[var(--primary-color)] bg-white">
+                                class="btn-hover inline-block px-7 py-2.5 text-sm font-medium border border-[--primary-color] bg-white">
                                 Xem thêm bài viết
                             </button>
                         </div>
