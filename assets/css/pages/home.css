@@ -8,16 +8,15 @@
 
 .sale-section {
     width: 100%;
-    margin-top: 24px;
-    background-image: url('/assets/images/sale.png');
+    background-image: url('../../images/sale.png');
     background-position: center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
 
 .sale-title {
-    height: 112px;
-    padding-top: 12px;
+    height: 68px;
+    padding-top: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -48,7 +47,7 @@
     justify-content: space-between;
     min-height: clamp(300px, 38vw, 540px);
     background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 45%),
-        url('/assets/images/why.png');
+        url('../../images/why.png');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -67,7 +66,8 @@
     font-weight: 900;
     font-size: clamp(64px, 20vw, 290px);
     line-height: 1;
-    margin-top: -0.185em;
+    margin-top: -0.215em;
+    margin-bottom: -0.08em;
     letter-spacing: 0.02em;
     text-align: center;
     white-space: nowrap;
@@ -107,26 +107,3 @@
     z-index: 0;
 }
 
-/* Tablet */
-@media (max-width: 768px) {
-    .sale-title {
-        height: 84px;
-        padding-top: 8px;
-    }
-
-    .sale-body {
-        padding-block: 28px 56px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-    .section-subtitle {
-        letter-spacing: 0.25em;
-        text-indent: 0.25em;
-    }
-
-    .section-line {
-        width: 40px;
-    }
-}

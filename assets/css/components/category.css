@@ -1,20 +1,27 @@
+/* Kích thước gốc PC (1440px): slider 2 dòng x 6 cột, khoảng cách giữa 2 item là 30px */
+.home-categories-slider {
+    --cat-size: 131px;
+    --cat-gap: 30px;
+    max-width: calc(6 * var(--cat-size) + 5 * var(--cat-gap));
+    margin-inline: auto;
+}
+
 .category-image {
-    width: 131px;
-    height: 131px;
+    width: var(--cat-size, 131px);
+    height: var(--cat-size, 131px);
 }
 
-/* Tablet */
-@media (max-width: 768px) {
-    .category-image {
-        width: 100px;
-        height: 100px;
-    }
+.home-categories-slider .infinite-slider-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: var(--cat-size);
+    column-gap: var(--cat-gap);
+    row-gap: 24px;
+    transition: transform 0.5s ease;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-    .category-image {
-        width: 72px;
-        height: 72px;
-    }
+.home-categories-slider .infinite-slider-track > * {
+    flex: none;
+    width: var(--cat-size);
 }

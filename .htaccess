@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Chặn truy cập trực tiếp vào mã nguồn nội bộ
+RewriteRule ^(app|routes|vendor|views)/ - [F,L]
+
+# Không rewrite nếu là file hoặc thư mục thật (ảnh, CSS, JS, font...)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Chuyển toàn bộ request còn lại về index.php (giữ nguyên query string)
+RewriteRule ^ index.php [QSA,L]

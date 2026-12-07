@@ -162,8 +162,8 @@ header,
     width: 24px;
     height: 24px;
     background-color: #BB0508;
-    -webkit-mask: url('/assets/images/icons/phone.svg') no-repeat center / contain;
-    mask: url('/assets/images/icons/phone.svg') no-repeat center / contain;
+    -webkit-mask: url('../../images/icons/phone.svg') no-repeat center / contain;
+    mask: url('../../images/icons/phone.svg') no-repeat center / contain;
     transition: background-color 0.3s ease;
 }
 
@@ -220,91 +220,101 @@ header,
     transform: translateY(-2px);
 }
 
-/* Laptop nhỏ */
-@media (max-width: 1199px) {
-    .header-main-inner {
-        gap: 14px;
-    }
-
-    .header-category-btn {
-        padding: 0 14px;
-        font-size: 13px;
-    }
-
-    .header-hotline-number {
-        font-size: 16px;
-    }
-
-    .header-nav-list {
-        gap: 12px 24px;
-    }
+/* Nút mở menu xổ xuống (ẩn trên desktop, hiện ở responsive/tablet.css) */
+.header-toggle {
+    display: none;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background-color: var(--primary-color);
+    transition: opacity 0.2s ease;
 }
 
-/* Tablet */
-@media (max-width: 1023px) {
-    .header-main-inner {
-        flex-wrap: wrap;
-    }
-
-    .header-logo {
-        order: 1;
-    }
-
-    .header-hotline {
-        order: 2;
-    }
-
-    .header-category-btn {
-        order: 3;
-    }
-
-    .header-search {
-        order: 4;
-        max-width: none;
-        flex: 1 1 240px;
-    }
+.header-toggle:hover {
+    opacity: 0.9;
 }
 
-/* Mobile */
-@media (max-width: 639px) {
-    .header-topbar {
-        font-size: 12px;
-        padding-block: 6px;
-    }
+.header-toggle-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
 
-    .header-logo-img {
-        height: 56px;
-    }
+.header-sticky.is-open .header-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
 
-    .header-hotline {
-        height: 44px;
-        padding: 0 16px 0 52px;
-    }
+.header-sticky.is-open .header-toggle-bar:nth-child(2) {
+    opacity: 0;
+}
 
-    .header-hotline-icon {
-        width: 46px;
-        height: 46px;
-        border-width: 4px;
-    }
+.header-sticky.is-open .header-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
 
-    .header-hotline-number {
-        font-size: 15px;
-    }
+/* Menu xổ xuống (ẩn trên desktop) */
+.header-dropdown {
+    display: none;
+}
 
-    .header-category-btn {
-        width: 100%;
-        justify-content: center;
-    }
+.header-dropdown-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 16px 20px;
+}
 
-    .header-search {
-        flex-basis: 100%;
-    }
+/* Hàng trên cùng của menu xổ xuống: Danh mục + Hotline nằm cạnh nhau */
+.header-dropdown-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+}
 
-    .header-nav-list {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 20px;
-        padding-block: 12px;
-    }
+.header-dropdown-actions .header-hotline {
+    flex-shrink: 0;
+}
+
+.header-dropdown-category {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    justify-content: center;
+}
+
+.header-dropdown-category span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-dropdown-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.header-dropdown-list li {
+    border-bottom: 1px solid rgba(233, 209, 172, 0.2);
+}
+
+.header-dropdown-list a {
+    display: block;
+    padding-block: 12px;
+}
+
+.header-dropdown-list .active {
+    color: var(--secondary-color);
 }

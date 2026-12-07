@@ -1,6 +1,6 @@
 .site-footer {
     background-color: var(--primary-color);
-    background-image: url('/assets/images/background_footer.png');
+    background-image: url('../../images/background_footer.png');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -123,31 +123,3 @@
     font-weight: 500;
 }
 
-/* Tablet */
-@media (max-width: 1023px) {
-    .footer-columns {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 32px 24px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 639px) {
-    .footer-inner {
-        padding-block: 36px 24px;
-    }
-
-    .footer-logo-img {
-        height: 88px;
-    }
-
-    .footer-social-bar {
-        gap: 12px;
-    }
-
-    .footer-columns {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        margin-top: 32px;
-    }
-}

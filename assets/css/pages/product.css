@@ -1,0 +1,54 @@
+@import "../components/category.css";
+@import "../components/product.css";
+
+/* Khung danh mục tròn 1 dòng ở trang sản phẩm */
+.product-categories-box {
+    background-color: color-mix(in srgb, var(--secondary-color) 20%, transparent);
+    border-radius: 12px;
+    padding: 24px 20px;
+}
+
+.product-categories-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--cat-gap, 30px);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.product-categories-list::-webkit-scrollbar {
+    display: none;
+}
+
+.product-categories-list > .category-item {
+    flex: 0 0 var(--cat-size, 131px);
+    width: var(--cat-size, 131px);
+}
+
+@media (max-width: 1199px) {
+    .product-categories-box {
+        --cat-size: 116px;
+        --cat-gap: calc(30px * 1200 / 1440);
+    }
+}
+
+@media (max-width: 1023px) {
+    .product-categories-box {
+        --cat-size: 100px;
+        --cat-gap: calc(30px * 1024 / 1440);
+        padding: 20px 16px;
+    }
+
+    .product-categories-list {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 639px) {
+    .product-categories-box {
+        --cat-size: 72px;
+        --cat-gap: calc(30px * 640 / 1440);
+        padding: 16px 12px;
+    }
+}

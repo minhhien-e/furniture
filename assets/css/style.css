@@ -81,23 +81,169 @@ body {
     text-decoration: none;
 }
 
-/* Laptop nhỏ */
-@media (max-width: 1199px) {
-    .page-container {
-        padding-inline: 64px;
-    }
+/* Class dùng chung màu chữ thương hiệu */
+.text-primary {
+    color: var(--primary-color);
 }
 
-/* Tablet */
-@media (max-width: 1023px) {
-    .page-container {
-        padding-inline: 40px;
-    }
+/* Class dùng chung đổi màu chữ sang --secondary-color khi hover */
+.link-hover {
+    transition: color 0.2s ease;
 }
 
-/* Mobile */
-@media (max-width: 639px) {
-    .page-container {
-        padding-inline: 16px;
-    }
+.link-hover:hover {
+    color: var(--secondary-color);
+}
+
+/* Tag từ khóa dùng chung (Product card, Mọi người tìm kiếm nhiều...) */
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    background-color: #f3f4f6;
+    color: #6b7280;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a.tag-pill:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Class dùng chung phóng nhẹ ảnh khi hover (Banner, Product, Category...) */
+.img-zoom {
+    transition: transform 0.45s ease;
+}
+
+.img-zoom:hover,
+.img-zoom-wrap:hover .img-zoom {
+    transform: scale(1.06);
+}
+
+/* Nội dung thu gọn + mờ dần ở đáy (tái sử dụng nhiều trang: chi tiết sản phẩm, khối SEO...) */
+.collapsible-content {
+    position: relative;
+}
+
+.collapsible-content.is-collapsed {
+    max-height: var(--collapsible-height, 640px);
+    overflow: hidden;
+}
+
+.collapsible-fade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--collapsible-fade-height, 120px);
+    background: linear-gradient(to top, #ffffff 15%, rgba(255, 255, 255, 0.85) 55%, transparent);
+    pointer-events: none;
+}
+
+.collapsible-content:not(.is-collapsed) .collapsible-fade {
+    display: none;
+}
+
+/* Section đánh giá khách hàng (dùng chung nhiều trang) */
+.review-section {
+    background-image: url('../images/background_comments.png');
+    background-position: center bottom;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Section đăng ký tư vấn (dùng chung nhiều trang) */
+.consult-section {
+    position: relative;
+    background-image: url('../images/background_form.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.consult-submit-btn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Nút điều hướng slider dùng chung (< >) */
+.slider-nav-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.slider-nav-gold {
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 0 6px rgba(233, 209, 172, 0.45);
+}
+
+.slider-nav-gold:hover {
+    background-color: #f3e0c2;
+}
+
+.slider-nav-white {
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.slider-nav-white:hover {
+    background-color: #f3f4f6;
+}
+
+.slider-nav-prev,
+.slider-nav-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.slider-nav-prev {
+    left: -22px;
+}
+
+.slider-nav-next {
+    right: -22px;
+}
+
+.slider-nav-prev:hover,
+.slider-nav-next:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+/* Slider lặp vô hạn (assets/js/infinite-slider.js) */
+.infinite-slider-viewport {
+    overflow: hidden;
+    padding-block: 4px;
+    touch-action: pan-y;
+}
+
+.infinite-slider-track {
+    --per-view: 1;
+    --slider-gap: 16px;
+    position: relative;
+    display: flex;
+    gap: var(--slider-gap);
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+.infinite-slider-track > * {
+    flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--slider-gap)) / var(--per-view));
+    min-width: 0;
+}
+
+[data-infinite-slider].is-dragging .infinite-slider-viewport {
+    cursor: grabbing;
+    user-select: none;
 }

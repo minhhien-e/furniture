@@ -1,0 +1,75 @@
+/* =========================================================
+   MINI PC / LAPTOP NHỎ: <= 1199px
+   ========================================================= */
+@media (max-width: 1199px) {
+
+    /* ----- Chung ----- */
+    .page-container {
+        padding-inline: 64px;
+    }
+
+    /* ----- Header ----- */
+    .header-main-inner {
+        gap: 14px;
+    }
+
+    .header-logo-img {
+        height: 68px;
+    }
+
+    .header-category-btn {
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    .header-search {
+        max-width: 360px;
+    }
+
+    .header-hotline-number {
+        font-size: 16px;
+    }
+
+    .header-nav-list {
+        gap: 12px 24px;
+        font-size: 13px;
+    }
+
+    /* ----- Footer ----- */
+    .footer-columns {
+        gap: 24px;
+    }
+
+    /* ----- Trang chủ ----- */
+    /* Danh mục: chuyển sang 1 dòng slider, tính tỉ lệ gap từ 30px gốc (1200 / 1440) */
+    .home-categories-slider {
+        --cat-size: 116px;
+        --cat-gap: calc(30px * 1200 / 1440);
+        max-width: none;
+    }
+
+    .home-categories-slider .infinite-slider-track {
+        display: flex;
+        justify-content: flex-start;
+        gap: var(--cat-gap);
+        transition: transform 0.5s ease;
+    }
+
+    .home-categories-slider .infinite-slider-track > * {
+        flex: 0 0 var(--cat-size);
+        width: var(--cat-size);
+    }
+
+    .sale-title {
+        height: 64px;
+        padding-top: 6px;
+    }
+
+    .sale-body {
+        padding-block: 36px 64px;
+    }
+
+    .about-decor {
+        opacity: 0.7;
+    }
+}

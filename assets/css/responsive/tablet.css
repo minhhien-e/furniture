@@ -1,0 +1,112 @@
+/* =========================================================
+   TABLET: <= 1023px
+   ========================================================= */
+@media (max-width: 1023px) {
+
+    /* ----- Chung ----- */
+    .page-container {
+        padding-inline: 40px;
+    }
+
+    .slider-nav-prev {
+        left: -14px;
+    }
+
+    .slider-nav-next {
+        right: -14px;
+    }
+
+    /* ----- Header: dạng xổ xuống ----- */
+    /* Ngoài thanh chính chỉ còn: Logo + Tìm kiếm + Nút menu */
+    .header-main-inner {
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .header-main-inner > .header-category-btn,
+    .header-main-inner > .header-hotline,
+    .header-nav {
+        display: none;
+    }
+
+    .header-search {
+        flex: 1;
+        max-width: none;
+    }
+
+    .header-toggle {
+        display: inline-flex;
+    }
+
+    .header-dropdown {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        background-color: var(--primary-color);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .header-sticky.is-open .header-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* ----- Footer ----- */
+    .footer-inner {
+        padding-block: 40px 28px;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 20px;
+        margin-top: 32px;
+    }
+
+    .footer-columns > :first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(233, 209, 172, 0.2);
+    }
+
+    .footer-bottom {
+        margin-top: 32px;
+    }
+
+    /* ----- Trang chủ ----- */
+    /* Danh mục: 1 dòng slider, tính tỉ lệ gap từ 30px gốc (1024 / 1440) */
+    .home-categories-slider {
+        --cat-size: 100px;
+        --cat-gap: calc(30px * 1024 / 1440);
+    }
+
+    .sale-title {
+        height: 60px;
+        padding-top: 6px;
+    }
+
+    .sale-body {
+        padding-block: 28px 56px;
+    }
+
+    .about-decor {
+        opacity: 0.35;
+    }
+
+    .about-watermark {
+        left: 0;
+    }
+
+    /* Phần sản phẩm theo danh mục: giữ 2 hàng (4 sản phẩm = 2 cột x 2 hàng) ngang hàng với banner */
+    .category-products-grid .product-card:nth-child(n + 5) {
+        display: none;
+    }
+}

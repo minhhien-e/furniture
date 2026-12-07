@@ -1,0 +1,170 @@
+/* =========================================================
+   MOBILE: <= 639px
+   ========================================================= */
+@media (max-width: 639px) {
+
+    /* ----- Chung ----- */
+    .page-container {
+        padding-inline: 16px;
+    }
+
+    .slider-nav-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .slider-nav-prev {
+        left: -6px;
+    }
+
+    .slider-nav-next {
+        right: -6px;
+    }
+
+    .section-subtitle {
+        letter-spacing: 0.25em;
+        text-indent: 0.25em;
+    }
+
+    .section-line {
+        width: 40px;
+    }
+
+    /* ----- Header ----- */
+    .header-topbar {
+        font-size: 12px;
+        padding-block: 6px;
+    }
+
+    .header-main-inner {
+        gap: 8px;
+        padding-block: 10px;
+    }
+
+    .header-logo-img {
+        height: 48px;
+    }
+
+    .header-search {
+        height: 42px;
+    }
+
+    .header-search-btn {
+        width: 44px;
+    }
+
+    .header-toggle {
+        width: 42px;
+        height: 42px;
+    }
+
+    .header-hotline {
+        height: 44px;
+        padding: 0 16px 0 52px;
+    }
+
+    .header-hotline-icon {
+        width: 46px;
+        height: 46px;
+        border-width: 4px;
+    }
+
+    .header-hotline-number {
+        font-size: 15px;
+    }
+
+    .header-dropdown-category {
+        height: 44px;
+        padding: 0 10px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    /* ----- Footer ----- */
+    .footer-inner {
+        padding-block: 36px 24px;
+    }
+
+    .footer-logo-img {
+        height: 88px;
+    }
+
+    .footer-social-bar {
+        gap: 12px;
+    }
+
+    .footer-social-link {
+        width: 34px;
+        height: 34px;
+    }
+
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 32px;
+    }
+
+    .footer-columns > :first-child {
+        grid-column: auto;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .footer-bottom {
+        margin-top: 32px;
+        font-size: 12px;
+    }
+
+    /* ----- Trang chủ ----- */
+    .home-categories-container {
+        padding-block: 20px;
+    }
+
+    /* Danh mục: 1 dòng slider, tính tỉ lệ gap từ 30px gốc (640 / 1440) */
+    .home-categories-slider {
+        --cat-size: 72px;
+        --cat-gap: calc(30px * 640 / 1440);
+    }
+
+    .sale-title {
+        height: 54px;
+        padding-top: 4px;
+    }
+
+    .sale-body {
+        padding-block: 20px 44px;
+    }
+
+    .product-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .about-decor {
+        display: none;
+    }
+
+    .about-watermark {
+        font-size: 56px;
+    }
+
+    .why-banner {
+        min-height: 240px;
+    }
+
+    .why-legacy-text {
+        font-size: clamp(56px, 21vw, 130px);
+        margin-top: -0.225em;
+        margin-bottom: -0.1em;
+    }
+
+    /* Phần sản phẩm theo danh mục: bên trái banner, bên phải 1 cột gồm 2 sản phẩm */
+    .category-products-grid .product-card:nth-child(n + 3) {
+        display: none;
+    }
+
+    /* Sản phẩm nổi bật: 2 dòng x 2 cột (4 sản phẩm) trên mobile */
+    .featured-products-grid .product-card:nth-child(n + 5) {
+        display: none;
+    }
+}
