@@ -60,4 +60,9 @@ class SiteService
     {
         return $this->siteRepo->getAboutHistory();
     }
+
+    public function saveSetting(string $section, array $values): void
+    {
+        $this->siteRepo->saveSetting($section, $values);
+    }
 }

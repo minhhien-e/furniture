@@ -1,10 +1,9 @@
 <?php
 
-require_once __DIR__ . '/../app/DI/ContainerBuilder.php';
-require_once __DIR__ . '/../app/Controllers/HomeController.php';
-require_once __DIR__ . '/../app/Controllers/ProductController.php';
-require_once __DIR__ . '/../app/Controllers/AboutController.php';
-require_once __DIR__ . '/../app/Controllers/AdminController.php';
+require_once APP_PATH . '/Controllers/HomeController.php';
+require_once APP_PATH . '/Controllers/ProductController.php';
+require_once APP_PATH . '/Controllers/AboutController.php';
+require_once APP_PATH . '/Controllers/AdminController.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
@@ -14,8 +13,7 @@ $builder = new ContainerBuilder();
 $container = $builder->build();
 
 if ($cleanPath === '/admin' || str_starts_with($cleanPath, '/admin/')) {
-    $container->get(AdminController::class)->index($method, $cleanPath);
-    return;
+    $container->get(AdminController::class)->handle($method, $cleanPath);
 }
 
 $controllers = [

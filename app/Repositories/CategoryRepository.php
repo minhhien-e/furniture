@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../Models/Category.php';
 require_once __DIR__ . '/Interfaces/SluggableRepositoryInterface.php';
 
@@ -7,40 +8,30 @@ class CategoryRepository implements SluggableRepositoryInterface
 {
     public function getAll(): array
     {
-        return [
-            new Category(1, 'Salon', 'salon', '/assets/images/categories_1.jpg', 'Không gian ấm cúng, sang trọng từ đồ gỗ tinh tế.', '/assets/images/category.jpg'),
-            new Category(2, 'Phòng khách', 'phong-khach', '/assets/images/categories_1.jpg', 'Không gian ấm cúng, sang trọng từ đồ gỗ tinh tế.', '/assets/images/category.jpg'),
-            new Category(3, 'Phòng ngủ', 'phong-ngu', '/assets/images/categories_1.jpg', 'Ấm áp, thư thái cho giấc ngủ trọn vẹn.', '/assets/images/category.jpg'),
-            new Category(4, 'Phòng thờ', 'phong-tho', '/assets/images/categories_1.jpg', 'Trang nghiêm, chuẩn mực theo truyền thống Việt.', '/assets/images/category.jpg'),
-            new Category(5, 'Phòng ăn', 'phong-an', '/assets/images/categories_1.jpg', 'Gắn kết bữa cơm gia đình bền đẹp theo năm tháng.', '/assets/images/category.jpg'),
-            new Category(6, 'Văn phòng', 'van-phong', '/assets/images/categories_1.jpg', 'Tinh gọn, chuyên nghiệp và bền bỉ.', '/assets/images/category.jpg'),
-            new Category(7, 'Đồ dùng tiện lợi', 'do-dung-tien-loi', '/assets/images/categories_1.jpg', 'Thiết kế tiện dụng, tinh tế cho mọi không gian sống.', '/assets/images/category.jpg'),
-            new Category(8, 'Bàn trà', 'ban-tra', '/assets/images/categories_1.jpg'),
-            new Category(9, 'Kệ tivi', 'ke-tivi', '/assets/images/categories_1.jpg'),
-            new Category(10, 'Tủ quần áo', 'tu-quan-ao', '/assets/images/categories_1.jpg'),
-            new Category(11, 'Giường gỗ', 'giuong-go', '/assets/images/categories_1.jpg'),
-            new Category(12, 'Bàn trang điểm', 'ban-trang-diem', '/assets/images/categories_1.jpg'),
-        ];
+        $pdo = Database::requireConnection();
+        $rows = $pdo->query('SELECT * FROM categories ORDER BY id ASC')->fetchAll();
+
+        return array_map([$this, 'mapRow'], $rows);
     }
 
     public function findById(int $id): ?Category
     {
-        foreach ($this->getAll() as $category) {
-            if ($category->getId() === $id) {
-                return $category;
-            }
-        }
-        return null;
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM categories WHERE id = :id LIMIT 1');
+        $stmt->execute(['id' => $id]);
+        $row = $stmt->fetch();
+
+        return $row ? $this->mapRow($row) : null;
     }
 
     public function findBySlug(string $slug): ?Category
     {
-        foreach ($this->getAll() as $category) {
-            if ($category->getSlug() === $slug) {
-                return $category;
-            }
-        }
-        return null;
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM categories WHERE slug = :slug LIMIT 1');
+        $stmt->execute(['slug' => $slug]);
+        $row = $stmt->fetch();
+
+        return $row ? $this->mapRow($row) : null;
     }
 
     public function getFooterCategories(): array
@@ -54,6 +45,62 @@ class CategoryRepository implements SluggableRepositoryInterface
             }
         }
 
-        return $result;
+        return !empty($result) ? $result : array_slice($this->getAll(), 0, 6);
+    }
+
+    public function create(array $data): int
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'INSERT INTO categories (name, slug, image, description, banner_image)
+             VALUES (:name, :slug, :image, :description, :banner_image)'
+        );
+        $stmt->execute([
+            'name' => $data['name'],
+            'slug' => $data['slug'],
+            'image' => $data['image'] ?: '/assets/images/categories_1.png',
+            'description' => $data['description'] ?? '',
+            'banner_image' => $data['banner_image'] ?: '/assets/images/category.png',
+        ]);
+
+        return (int) $pdo->lastInsertId();
+    }
+
+    public function update(int $id, array $data): bool
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'UPDATE categories
+             SET name = :name, slug = :slug, image = :image, description = :description, banner_image = :banner_image
+             WHERE id = :id'
+        );
+
+        return $stmt->execute([
+            'id' => $id,
+            'name' => $data['name'],
+            'slug' => $data['slug'],
+            'image' => $data['image'] ?: '/assets/images/categories_1.png',
+            'description' => $data['description'] ?? '',
+            'banner_image' => $data['banner_image'] ?: '/assets/images/category.png',
+        ]);
+    }
+
+    public function delete(int $id): bool
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('DELETE FROM categories WHERE id = :id');
+        return $stmt->execute(['id' => $id]);
+    }
+
+    private function mapRow(array $row): Category
+    {
+        return new Category(
+            (int) $row['id'],
+            (string) $row['name'],
+            (string) $row['slug'],
+            (string) ($row['image'] ?? '/assets/images/categories_1.png'),
+            (string) ($row['description'] ?? ''),
+            (string) ($row['banner_image'] ?? '/assets/images/category.png')
+        );
     }
 }

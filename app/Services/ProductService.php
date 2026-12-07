@@ -32,4 +32,19 @@ class ProductService extends AbstractSluggableService
     {
         return $this->productRepo->paginate($categorySlug, $offset, $limit);
     }
+
+    public function create(array $data): int
+    {
+        return $this->productRepo->create($data);
+    }
+
+    public function update(int $id, array $data): bool
+    {
+        return $this->productRepo->update($id, $data);
+    }
+
+    public function delete(int $id): bool
+    {
+        return $this->productRepo->delete($id);
+    }
 }

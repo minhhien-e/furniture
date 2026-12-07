@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../Models/News.php';
 require_once __DIR__ . '/Interfaces/SluggableRepositoryInterface.php';
 
@@ -7,62 +8,79 @@ class NewsRepository implements SluggableRepositoryInterface
 {
     public function getAll(): array
     {
-        return [
-            new News(
-                1,
-                'Cách lựa chọn đồ gỗ phù hợp cho không gian sống',
-                'cach-lua-chon-do-go-phu-hop-cho-khong-gian-song',
-                '/assets/images/why.jpg',
-                'Gợi ý cách lựa chọn chất liệu, kiểu dáng và kích thước đồ gỗ phù hợp với diện tích, phong cách và nhu cầu sử dụng của từng không gian.'
-            ),
-            new News(
-                2,
-                'Những yếu tố quan trọng tạo nên một sản phẩm đồ gỗ chất lượng và bền đẹp',
-                'nhung-yeu-to-quan-trong-tao-nen-san-pham-do-go-chat-luong',
-                '/assets/images/image.jpg',
-                'Tìm hiểu quy trình tuyển chọn gỗ, xử lý sấy và kỹ thuật mộng ghép giúp sản phẩm nội thất bền vững theo thời gian.'
-            ),
-            new News(
-                3,
-                'Bí quyết sử dụng và bảo quản đồ gỗ đúng cách để luôn bền đẹp theo thời gian',
-                'bi-quyet-su-dung-va-bao-quan-do-go-dung-cach',
-                '/assets/images/about-1.jpg',
-                'Hướng dẫn vệ sinh, tránh ẩm mốc và giữ độ bóng tự nhiên cho các sản phẩm đồ gỗ trong gia đình.'
-            ),
-            new News(
-                4,
-                'Những xu hướng nội thất gỗ được yêu thích cho không gian sống hiện đại hiện nay',
-                'nhung-xu-huong-noi-that-go-duoc-yeu-thich-hien-nay',
-                '/assets/images/why.jpg',
-                'Cập nhật các phong cách thiết kế đồ gỗ tinh giản, ấm cúng đang được nhiều gia chủ lựa chọn.'
-            ),
-            new News(
-                5,
-                'Vẻ đẹp tự nhiên và giá trị bền vững của nội thất gỗ trong không gian sống',
-                've-dep-tu-nhien-va-gia-tri-ben-vung-cua-noi-that-go',
-                '/assets/images/category.jpg',
-                'Khám phá lý do đồ gỗ tự nhiên luôn mang lại sự sang trọng, ấm áp và bền bỉ qua nhiều thế hệ.'
-            ),
-        ];
+        $pdo = Database::requireConnection();
+        $rows = $pdo->query('SELECT * FROM news ORDER BY id DESC')->fetchAll();
+
+        return array_map([$this, 'mapRow'], $rows);
     }
 
     public function findById(int $id): ?News
     {
-        foreach ($this->getAll() as $news) {
-            if ($news->getId() === $id) {
-                return $news;
-            }
-        }
-        return null;
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM news WHERE id = :id LIMIT 1');
+        $stmt->execute(['id' => $id]);
+        $row = $stmt->fetch();
+
+        return $row ? $this->mapRow($row) : null;
     }
 
     public function findBySlug(string $slug): ?News
     {
-        foreach ($this->getAll() as $news) {
-            if ($news->getSlug() === $slug) {
-                return $news;
-            }
-        }
-        return null;
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM news WHERE slug = :slug LIMIT 1');
+        $stmt->execute(['slug' => $slug]);
+        $row = $stmt->fetch();
+
+        return $row ? $this->mapRow($row) : null;
+    }
+
+    public function create(array $data): int
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'INSERT INTO news (title, slug, image, description) VALUES (:title, :slug, :image, :description)'
+        );
+        $stmt->execute([
+            'title' => $data['title'],
+            'slug' => $data['slug'],
+            'image' => $data['image'] ?: '/assets/images/about-1.png',
+            'description' => $data['description'] ?? '',
+        ]);
+
+        return (int) $pdo->lastInsertId();
+    }
+
+    public function update(int $id, array $data): bool
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'UPDATE news SET title = :title, slug = :slug, image = :image, description = :description WHERE id = :id'
+        );
+
+        return $stmt->execute([
+            'id' => $id,
+            'title' => $data['title'],
+            'slug' => $data['slug'],
+            'image' => $data['image'] ?: '/assets/images/about-1.png',
+            'description' => $data['description'] ?? '',
+        ]);
+    }
+
+    public function delete(int $id): bool
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('DELETE FROM news WHERE id = :id');
+        return $stmt->execute(['id' => $id]);
+    }
+
+    private function mapRow(array $row): News
+    {
+        return new News(
+            (int) $row['id'],
+            (string) $row['title'],
+            (string) $row['slug'],
+            (string) ($row['image'] ?? '/assets/images/about-1.png'),
+            (string) ($row['description'] ?? '')
+        );
     }
 }

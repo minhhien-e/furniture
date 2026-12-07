@@ -8,6 +8,11 @@ class SiteRepository
     {
     }
 
+    public function saveSetting(string $section, array $values): void
+    {
+        $this->content->save($section, $values);
+    }
+
     public function getSiteInfo(): array
     {
         return $this->content->get('site', [
